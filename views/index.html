@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskOrbit — Mission Control for your day. A futuristic todo app running on AWS ECS Fargate with images from ECR.">
+  <title>TaskOrbit — Mission Control for Your Day</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="logo">
+        <div class="orbit"><span class="planet">🪐</span><span class="sat"></span></div>
+        <div>
+          <h1>Task<span>Orbit</span></h1>
+          <p class="tagline">Mission Control for your day</p>
+        </div>
+      </div>
+      <div class="hero-right">
+        <p class="date" id="date"></p>
+        <button id="theme" aria-label="Toggle theme" title="Toggle theme">☀️</button>
+      </div>
+    </header>
+
+    <section class="stats" id="stats" aria-label="Task statistics"></section>
+
+    <section class="progress-card glass">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" width="96" height="96" role="img" aria-label="Completion progress">
+          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="ring-text"><b id="ringPct">0%</b><small>complete</small></div>
+      </div>
+      <div class="progress-info">
+        <h2 id="progressTitle">Your orbit is clear.</h2>
+        <p id="progressSub">Add your first mission below and watch the ring fill up.</p>
+        <div class="bar"><div id="bar"></div></div>
+        <p class="hint">Press <kbd>/</kbd> to search &nbsp;·&nbsp; <kbd>N</kbd> for a new task</p>
+      </div>
+    </section>
+
+    <form id="add" class="add glass" autocomplete="off">
+      <input id="title" placeholder="Add a new mission…" maxlength="120" required autofocus>
+      <div class="seg" id="prioritySeg" role="group" aria-label="Priority">
+        <button type="button" data-p="low">Low</button>
+        <button type="button" data-p="medium" class="on">Medium</button>
+        <button type="button" data-p="high">High</button>
+      </div>
+      <input id="category" placeholder="category" maxlength="30" list="cats">
+      <datalist id="cats"></datalist>
+      <input id="due" type="date" title="Due date">
+      <button class="launch" type="submit">Launch 🚀</button>
+    </form>
+
+    <div class="filters">
+      <input id="search" placeholder="Search missions…  ( / )">
+      <div id="tabs" role="group" aria-label="Filter by status">
+        <button data-s="" class="on">All</button>
+        <button data-s="active">Active</button>
+        <button data-s="done">Done</button>
+      </div>
+      <select id="sort" title="Sort tasks">
+        <option value="new">Newest first</option>
+        <option value="due">Due date</option>
+        <option value="priority">Priority</option>
+      </select>
+      <button id="clear" class="ghost">Clear done</button>
+    </div>
+    <div class="chips" id="chips"></div>
+
+    <ul id="list"></ul>
+    <p id="empty" class="empty" hidden>
+      <span class="empty-planet">🪐</span><br>
+      Nothing in orbit.<br><small>Add your first mission above and launch it.</small>
+    </p>
+
+    <footer class="foot">
+      <span id="meta">TaskOrbit v2.0</span>
+      <span>Node.js 20 · Docker · Amazon ECR + ECS Fargate</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

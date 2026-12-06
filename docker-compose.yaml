@@ -1,0 +1,18 @@
+services:
+  taskorbit:
+    build: .
+    image: taskorbit:local
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    volumes:
+      - taskorbit-data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 3s
+      start_period: 10s
+    restart: unless-stopped
+volumes:
+  taskorbit-data:
